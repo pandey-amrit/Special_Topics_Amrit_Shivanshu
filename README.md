@@ -140,7 +140,3 @@ The `CitySupplyChainEnv` simulates a pharmaceutical supply chain with:
 - PyTorch 2.0+ (with CUDA for GPU)
 - stable-baselines3
 - gymnasium
-
-## License
-
-MIT
