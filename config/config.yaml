@@ -1,0 +1,74 @@
+# Training Configuration for Pharmaceutical Supply Chain RL
+# Supports: PPO, SAC, TD3, A2C
+
+training:
+  total_timesteps: 1600000  # 200k per env × 8 envs
+  n_envs: 8
+  seed: 42
+  save_freq: 100000
+  eval_freq: 50000
+  log_interval: 10
+
+# Algorithm-specific settings
+ppo:
+  n_steps: 720
+  batch_size: 144
+  n_epochs: 10
+  gamma: 0.995
+  gae_lambda: 0.95
+  clip_range: 0.1
+  ent_coef: 0.01
+  vf_coef: 0.5
+  max_grad_norm: 1.0
+  learning_rate: 0.0001
+  target_kl: null  # Disabled - prevents early stopping
+
+sac:
+  buffer_size: 100000
+  batch_size: 256
+  gamma: 0.99
+  tau: 0.005
+  learning_rate: 0.0003
+  train_freq: 1
+  gradient_steps: 1
+  ent_coef: "auto"
+
+td3:
+  buffer_size: 100000
+  batch_size: 256
+  gamma: 0.99
+  tau: 0.005
+  learning_rate: 0.0003
+  train_freq: 1
+  policy_delay: 2
+  target_policy_noise: 0.2
+  target_noise_clip: 0.5
+
+a2c:
+  n_steps: 720
+  gamma: 0.995
+  gae_lambda: 0.95
+  ent_coef: 0.01
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  learning_rate: 0.0007
+  use_rms_prop: true
+  normalize_advantage: true
+
+# Network architecture
+network:
+  policy_layers: [512, 512, 256]
+  value_layers: [512, 512, 256]
+  activation: "relu"
+
+# Normalization
+normalization:
+  norm_obs: true
+  norm_reward: true
+  clip_obs: 10.0
+  clip_reward: 10.0
+
+# Evaluation
+evaluation:
+  n_episodes: 20
+  deterministic: true

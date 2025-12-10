@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# Training Outputs (keep models/ and logs/ in version control if needed)
+*.zip
+*.pkl
+
+# TensorBoard events
+events.out.tfevents.*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Weights & Biases
+wandb/
+
+# Profiling
+*.prof
